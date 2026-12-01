@@ -23,8 +23,23 @@ const HTML_ENTITIES: Record<string, string> = {
   "&#x27;": "'",
 };
 
+function stripHtmlTags(html: string): string {
+  let result = "";
+  let inTag = false;
+  for (const ch of html) {
+    if (ch === "<") {
+      inTag = true;
+    } else if (ch === ">") {
+      inTag = false;
+    } else if (!inTag) {
+      result += ch;
+    }
+  }
+  return result;
+}
+
 function decodeHtmlText(html: string): string {
-  const withoutTags = html.replace(/<[^>]+>/g, "");
+  const withoutTags = stripHtmlTags(html);
   return withoutTags.replace(
     /&(?:amp|lt|gt|quot|#39|#x27);/g,
     (entity) => HTML_ENTITIES[entity] ?? entity,
