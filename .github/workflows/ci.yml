@@ -96,4 +96,3 @@ jobs:
           files: lcov.info
           flags: rust
           fail_ci_if_error: false
-          token: ${{ secrets.CODECOV_TOKEN }}
