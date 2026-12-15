@@ -20,3 +20,8 @@ Thumbs.db
 .idea/
 .vscode/
 *.local
+
+# 環境変数・秘密情報（テンプレートだけ追跡する）
+.env
+.env.*
+!.env.example
