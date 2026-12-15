@@ -111,11 +111,14 @@ macOS 向けのビルド済みバイナリ・Homebrew 配布・動作検証は�
 
 - **言語・ツールチェーン**:
   - Rust (最新 stable)
-  - Bun (Biome / Lefthook 実行用)
+  - Bun (Biome / Lefthook 実行用。版は `mise.toml` で固定。`mise install` で入れる)
 
 ## 開発コマンド
 
 ```bash
+# Bun のインストール（版は mise.toml。mise を有効化していない場合は `mise exec -- bun install` のように mise exec を付ける）
+mise install
+
 # 依存関係のインストール（Lefthook フック同期）
 bun install
 

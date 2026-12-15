@@ -5,13 +5,16 @@
 ## 開発環境
 
 - Rust stable（バージョンは `rust-toolchain.toml` を参照）
-- Bun（バージョンは `.bun-version` を参照）
+- [mise](https://mise.jdx.dev/)（Bun の版は `mise.toml` で固定）
 
-依存関係をインストールし、Lefthook の Git フックを設定します。
+Bun を入れ、依存関係をインストールして Lefthook の Git フックを設定します。
 
 ```sh
+mise install
 bun install
 ```
+
+`mise install` だけでは Bun は PATH に入りません。[mise の公式手順](https://mise.jdx.dev/getting-started.html#_4-activate-mise)でシェルを有効化してください。有効化しない場合は、以降のコマンドの先頭に `mise exec --` を付けます（例: `mise exec -- bun install`）。Git フック（Lefthook）も `bun` を PATH から呼ぶため、コミットする開発環境では有効化を勧めます。
 
 ## 変更の確認
 
