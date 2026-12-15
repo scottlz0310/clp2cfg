@@ -1,0 +1,3 @@
+# 開発と CI で使うツールと版。`mise install` で入れる。
+[tools]
+bun = "1.4.5"
