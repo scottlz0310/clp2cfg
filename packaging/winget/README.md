@@ -140,4 +140,17 @@ winget validate --manifest <path-to-manifest-dir>
 4. **自動更新ツールの選定と PR 本文方針**
    - **`vedantmgoyal9/winget-releaser`（内部で `komac` を実行）**: フォーク同期や複数バージョンの保持上限管理に優れ、ワークフロー記述が簡潔。一方で `winget-pkgs` に 1 バージョン以上登録済みでないとエラー終了し、また PR 本文を直接カスタマイズする入力がないため、未署名バイナリや Defender スキャン結果の注記を PR 本文へ載せたい場合は後続ステップで PR 本文を追記する構成が必要。
    - **`wingetcreate update`**: 公式ツールであり `-o` でローカル生成してチェック・加工しやすい一方、フォーク同期や PR 作成処理を自前で組む必要がある。
-   - **推奨進め方**: `#464302` マージ後、Issue `#38` で `winget-releaser`（`installers-regex` 指定＋必要に応じ PR 本文追記）または `komac` ベースのワークフローを `release.yml`（または専用ワークフロー）へ組み込む。
+   - **採用方針（#38）**: 静的トークン（PAT）の運用負債と、上流へ GitHub App を入れられない制約から、Actions では自動化せず、ローカルスクリプト `scripts/submit-winget.ps1` で `komac`（`mise.toml` で版管理）を実行する。`komac update` は PR 本文のカスタマイズ入力を持たない。
+
+### 4.1 リリース後の更新手順
+
+GitHub Release が公開された後、手元で次を実行する（`mise install` と `gh auth login` が前提）。
+
+```pwsh
+# 検証のみ（PR は提出しない）
+pwsh scripts/submit-winget.ps1 -DryRun
+# 最新 Release を提出（タグ指定も可: -Tag v0.4.2）
+pwsh scripts/submit-winget.ps1
+```
+
+スクリプトは Release の公開と ZIP アセットの配置をポーリングで待ち、`gh auth token` の認証で `komac update --submit` を呼ぶ。`ReleaseNotesUrl` には Release URL を渡す。
