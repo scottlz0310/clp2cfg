@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   公開済み GitHub Release を microsoft/winget-pkgs へ komac で更新提出する。
 
@@ -63,16 +63,36 @@ while ($true) {
 
 $env:GITHUB_TOKEN = (Invoke-Native gh @('auth', 'token')) -join ''
 
-$komacArgs = @(
-    'exec', '--', 'komac', 'update', $PackageIdentifier,
-    '--version', $version,
-    '--urls', $asset.url,
-    '--release-notes-url', $release.url
-)
-if ($DryRun) {
-    $komacArgs += @('--dry-run', '--skip-pr-check')
-} else {
-    $komacArgs += '--submit'
+$outputDir = Join-Path ([IO.Path]::GetTempPath()) "clp2cfg-winget-$version"
+if (Test-Path -LiteralPath $outputDir) {
+    Remove-Item -LiteralPath $outputDir -Recurse -Force
 }
 
-Invoke-Native mise $komacArgs
+try {
+    $komacArgs = @(
+        'exec', '--', 'komac', 'update', $PackageIdentifier,
+        '--version', $version,
+        '--urls', $asset.url,
+        '--release-notes-url', $release.url,
+        '--exit', '--output', $outputDir
+    )
+    if ($DryRun) {
+        $komacArgs += '--skip-pr-check'
+    }
+    Invoke-Native mise $komacArgs
+
+    $idPath = $PackageIdentifier.Replace('.', '/')
+    $manifestDir = Join-Path $outputDir "manifests/$($PackageIdentifier.Substring(0, 1).ToLowerInvariant())/$idPath/$version"
+
+    Invoke-Native bunx @('--bun', '@scottlz0310/winget-verify-gate', 'check', $manifestDir, '--verify-sha256')
+
+    if ($DryRun) {
+        Write-Host "DryRun: 検証まで完了しました。提出はしません ($manifestDir)。"
+    } else {
+        Invoke-Native mise @('exec', '--', 'komac', 'submit', '--yes', $manifestDir)
+    }
+} finally {
+    if (Test-Path -LiteralPath $outputDir) {
+        Remove-Item -LiteralPath $outputDir -Recurse -Force
+    }
+}

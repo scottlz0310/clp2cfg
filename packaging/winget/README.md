@@ -153,4 +153,8 @@ pwsh scripts/submit-winget.ps1 -DryRun
 pwsh scripts/submit-winget.ps1
 ```
 
-スクリプトは Release の公開と ZIP アセットの配置をポーリングで待ち、`gh auth token` の認証で `komac update --submit` を呼ぶ。`ReleaseNotesUrl` には Release URL を渡す。
+スクリプトは Release の公開と ZIP アセットの配置をポーリングで待ち、次を順に実行する。検証が失敗した場合は提出しない。
+
+1. `komac update --exit --output` で一時ディレクトリへマニフェストを生成する。
+2. `bunx --bun @scottlz0310/winget-verify-gate check --verify-sha256` で提出前検証を行う。
+3. `gh auth token` の認証で `komac submit --yes` を実行する。`ReleaseNotesUrl` には Release URL を渡す。
