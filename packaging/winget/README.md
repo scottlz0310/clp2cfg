@@ -144,7 +144,7 @@ winget validate --manifest <path-to-manifest-dir>
 
 ### 4.1 リリース後の更新手順
 
-GitHub Release が公開された後、手元で次を実行する（`mise install` と `gh auth login` が前提）。
+GitHub Release が公開された後、手元で次を実行する（`mise install`、`bun install --frozen-lockfile`、`gh auth login` が前提。リポジトリ内のどこからでも実行できる）。
 
 ```pwsh
 # 検証のみ（PR は提出しない）
@@ -156,5 +156,5 @@ pwsh scripts/submit-winget.ps1
 スクリプトは Release の公開と ZIP アセットの配置をポーリングで待ち、次を順に実行する。検証が失敗した場合は提出しない。
 
 1. `komac update --exit --output` で一時ディレクトリへマニフェストを生成する。
-2. `bunx --bun @scottlz0310/winget-verify-gate check --verify-sha256` で提出前検証を行う。
-3. `gh auth token` の認証で `komac submit --yes` を実行する。`ReleaseNotesUrl` には Release URL を渡す。
+2. `bunx --bun winget-verify-gate check --verify-sha256`（`package.json` の devDependencies で版を固定） で提出前検証を行う。
+3. `gh auth token` の認証で `komac submit --yes` を実行する。`GITHUB_TOKEN` は komac の呼び出しにだけ渡す。`ReleaseNotesUrl` には Release URL を渡す。

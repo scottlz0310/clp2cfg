@@ -27,6 +27,9 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
+# gh と mise がこのリポジトリを基準に解決されるよう、実行場所に依存させない。
+Set-Location (Split-Path -Parent $PSScriptRoot)
+
 $PackageIdentifier = 'scottlz0310.clp2cfg'
 $AssetName = 'clp2cfg-x86_64-pc-windows-msvc.zip'
 
@@ -37,6 +40,17 @@ function Invoke-Native {
         throw "$Command $($Arguments -join ' ') が終了コード $LASTEXITCODE で失敗しました。"
     }
     $output
+}
+
+# komac だけに GitHub トークンを渡し、他の外部パッケージの実行環境には載せない。
+function Invoke-Komac {
+    param([string[]]$Arguments)
+    $env:GITHUB_TOKEN = $githubToken
+    try {
+        Invoke-Native mise (@('exec', '--', 'komac') + $Arguments)
+    } finally {
+        Remove-Item Env:GITHUB_TOKEN -ErrorAction SilentlyContinue
+    }
 }
 
 if (-not $Tag) {
@@ -61,7 +75,7 @@ while ($true) {
     Start-Sleep -Seconds $PollIntervalSeconds
 }
 
-$env:GITHUB_TOKEN = (Invoke-Native gh @('auth', 'token')) -join ''
+$githubToken = (Invoke-Native gh @('auth', 'token')) -join ''
 
 $outputDir = Join-Path ([IO.Path]::GetTempPath()) "clp2cfg-winget-$version"
 if (Test-Path -LiteralPath $outputDir) {
@@ -70,7 +84,7 @@ if (Test-Path -LiteralPath $outputDir) {
 
 try {
     $komacArgs = @(
-        'exec', '--', 'komac', 'update', $PackageIdentifier,
+        'update', $PackageIdentifier,
         '--version', $version,
         '--urls', $asset.url,
         '--release-notes-url', $release.url,
@@ -79,17 +93,17 @@ try {
     if ($DryRun) {
         $komacArgs += '--skip-pr-check'
     }
-    Invoke-Native mise $komacArgs
+    Invoke-Komac $komacArgs
 
     $idPath = $PackageIdentifier.Replace('.', '/')
     $manifestDir = Join-Path $outputDir "manifests/$($PackageIdentifier.Substring(0, 1).ToLowerInvariant())/$idPath/$version"
 
-    Invoke-Native bunx @('--bun', '@scottlz0310/winget-verify-gate', 'check', $manifestDir, '--verify-sha256')
+    Invoke-Native bunx @('--bun', 'winget-verify-gate', 'check', $manifestDir, '--verify-sha256')
 
     if ($DryRun) {
         Write-Host "DryRun: 検証まで完了しました。提出はしません ($manifestDir)。"
     } else {
-        Invoke-Native mise @('exec', '--', 'komac', 'submit', '--yes', $manifestDir)
+        Invoke-Komac @('submit', '--yes', $manifestDir)
     }
 } finally {
     if (Test-Path -LiteralPath $outputDir) {
