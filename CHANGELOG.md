@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- リリース後に `microsoft/winget-pkgs` へ更新 PR を提出する `scripts/submit-winget.ps1` を追加した。Release の公開を待ち、komac で生成したマニフェストを `winget-verify-gate` で検証してから `komac submit` で提出する。`komac` は `mise.toml` で版管理する（#38）。
 - 共有 lint（`scottlz0310/.github` の `workflow-lint`）を、commit 時（lefthook）と CI に導入した。ワークフローの構文と意味を検査する。
 
 ### Changed
