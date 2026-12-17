@@ -75,7 +75,7 @@ winget install --id scottlz0310.clp2cfg
 | ZIP    | 登録されない     | 同梱          | 手動で再ダウンロード |
 
 > [!IMPORTANT]
-> Scoop・winget・ZIP は同じコマンド名（`clp2cfg` / `clp2cfg-cli`）を PATH に置きます。併用すると競合するため、どれか 1 つの経路だけを使ってください。
+> Scoop と winget は同じコマンド名（`clp2cfg` / `clp2cfg-cli`）を PATH に登録します。ZIP を PATH に追加した場合も同様です。併用すると競合するため、どれか 1 つの経路だけを使ってください。
 
 ### 2. ソースコードからビルド（SmartScreen 警告なし）
 
