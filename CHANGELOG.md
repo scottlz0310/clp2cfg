@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `scripts/submit-winget.ps1` の Release 公開待機を改善し、経過時間・タイムアウト上限・詳細状態（Release 未作成時の待機継続含む）の表示と、`release.yml`（`main` / `push`）失敗時の早期終了を追加した。
+
 ## [0.4.2] - 2026-12-16
 
 ### Added
