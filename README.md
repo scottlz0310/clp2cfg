@@ -8,6 +8,7 @@
     <a href="https://codecov.io/gh/scottlz0310/clp2cfg"><img src="https://codecov.io/gh/scottlz0310/clp2cfg/branch/main/graph/badge.svg" alt="Codecov" /></a>
     <a href="https://github.com/scottlz0310/clp2cfg/releases"><img src="https://img.shields.io/github/v/release/scottlz0310/clp2cfg?color=blue" alt="Latest Release" /></a>
     <a href="https://github.com/scottlz0310/scoop-bucket"><img src="https://img.shields.io/badge/Scoop-scottlz0310-blue?logo=powershell" alt="Scoop Bucket" /></a>
+    <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/scottlz0310/clp2cfg"><img src="https://img.shields.io/winget/v/scottlz0310.clp2cfg?label=winget" alt="winget" /></a>
     <a href="#ライセンス"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="License" /></a>
   </p>
 
@@ -54,14 +55,27 @@ scoop install clp2cfg
 
 #### winget (Windows Package Manager)
 
-現在 Microsoft 公式リポジトリへ登録申請中です（[microsoft/winget-pkgs#464302](https://github.com/microsoft/winget-pkgs/pull/464302)）。審査・自動パイプライン完了後に以下のコマンドで利用可能になります：
+Microsoft 公式リポジトリ（[microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/scottlz0310/clp2cfg)）で公開しています。名前（`clp2cfg`）ではなく ID を指定してください：
 
 ```powershell
-winget install scottlz0310.clp2cfg
+winget install --id scottlz0310.clp2cfg
 ```
 
+`clp2cfg`（GUI）と `clp2cfg-cli` の両方が PATH に追加されます。
+
 > [!NOTE]
-> winget の審査・マージ完了までの間は、Scoop または以下のソースコードビルド / ポータブル ZIP をご利用ください。
+> winget 版はポータブルパッケージのため、**スタートメニューには登録されません**（winget のポータブル型にショートカット作成の仕組みがないため）。スタートメニューから起動したい場合は Scoop 版を使うか、`Win + R` → `shell:programs` を開いて `clp2cfg.exe` のショートカットを手動で置いてください。
+
+#### 経路ごとの違い
+
+| 経路   | スタートメニュー | `clp2cfg-cli` | 更新                 |
+| ------ | ---------------- | ------------- | -------------------- |
+| Scoop  | 登録される       | 同梱          | `scoop update`       |
+| winget | 登録されない     | 同梱          | `winget upgrade`     |
+| ZIP    | 登録されない     | 同梱          | 手動で再ダウンロード |
+
+> [!IMPORTANT]
+> Scoop・winget・ZIP は同じコマンド名（`clp2cfg` / `clp2cfg-cli`）を PATH に置きます。併用すると競合するため、どれか 1 つの経路だけを使ってください。
 
 ### 2. ソースコードからビルド（SmartScreen 警告なし）
 
@@ -140,7 +154,7 @@ cargo test --workspace
 | `clp2cfg`     | GUI 版。`INPUT` を渡すと GUI にスニペットを流し込んでプレビューまで表示します。`--apply` / `--dry-run` を付けると、ウィンドウを出さずにサイレントで実行し、**終了コードだけ**を返します（出力はありません） |
 | `clp2cfg-cli` | コンソール版。常にヘッドレスで、結果を標準出力・標準エラーに出力し、終了コードを返します。スクリプトで結果を使う場合はこちらを使います                                                                      |
 
-> `clp2cfg-cli` は Scoop（`clp2cfg` パッケージに同梱）、ZIP（`clp2cfg-cli.exe`）、`cargo install --git https://github.com/scottlz0310/clp2cfg clp2cfg-cli` で入手できます。winget は登録申請中のマニフェストに同梱しており、審査・マージ完了後に利用できます。
+> `clp2cfg-cli` は Scoop（`clp2cfg` パッケージに同梱）、ZIP（`clp2cfg-cli.exe`）、`cargo install --git https://github.com/scottlz0310/clp2cfg clp2cfg-cli` で入手できます。winget でも同梱されます。
 
 ```sh
 # クリップボードの内容を、既存の設定ファイルすべてに適用（GUI 版でもサイレントに実行）

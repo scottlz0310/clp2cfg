@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `README.md` の winget の記述を「申請中」から「公開済み」へ更新し、winget バッジ・経路ごとの違い（スタートメニュー登録の有無、更新方法）の表・併用しない旨の注意を追加した。winget の portable 型はスタートメニューへ登録されない旨を明記した
 - `scripts/submit-winget.ps1` の Release 公開待機を改善し、経過時間・タイムアウト上限・詳細状態（Release 未作成時の待機継続含む）の表示と、`release.yml`（`main` / `push`）失敗時の早期終了を追加した。
 
 ## [0.4.2] - 2026-12-16
