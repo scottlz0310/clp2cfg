@@ -153,7 +153,7 @@ pwsh scripts/submit-winget.ps1 -DryRun
 pwsh scripts/submit-winget.ps1
 ```
 
-スクリプトは Release の公開と ZIP アセットの配置をポーリングで待ち、次を順に実行する。検証が失敗した場合は提出しない。
+スクリプトは Release の公開（未作成時の作成待ちを含む）と ZIP アセットの配置を経過時間・状態付きでポーリング待機（`release.yml` 失敗時は早期終了）し、次を順に実行する。検証が失敗した場合は提出しない。
 
 1. `komac update --exit --output` で一時ディレクトリへマニフェストを生成する。
 2. `bunx --bun winget-verify-gate check --verify-sha256`（`package.json` の devDependencies で版を固定） で提出前検証を行う。
