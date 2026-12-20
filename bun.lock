@@ -6,7 +6,7 @@
       "name": "clp2cfg",
       "devDependencies": {
         "@biomejs/biome": "^2.6.11",
-        "@scottlz0310/winget-verify-gate": "^0.14.0",
+        "@scottlz0310/winget-verify-gate": "^0.15.0",
         "lefthook": "^2.3.3",
       },
     },
@@ -38,7 +38,7 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.6.11", "", { "os": "win32", "cpu": "x64" }, "sha512-437Nx3EftvyX0c6HwOPmtehmgjLR5sROsNEilp7sb+6rUmYPTjItsC6AG+Cuhp/xbgi0deMQ9+lyo1CKvxwHJQ=="],
 
-    "@scottlz0310/winget-verify-gate": ["@scottlz0310/winget-verify-gate@0.14.0", "", { "bin": { "verify-gate": "dist/cli.mjs", "winget-verify-gate": "dist/cli.mjs" } }, "sha512-u3U/kASmmRMGDjhClXXVoj1tIEc/t6oIdDdjenrCwPmi357TY80RNnzu8EaIcToarTb++JL5xvcS3BDVUkfO4A=="],
+    "@scottlz0310/winget-verify-gate": ["@scottlz0310/winget-verify-gate@0.15.0", "", { "bin": { "verify-gate": "dist/cli.mjs", "winget-verify-gate": "dist/cli.mjs" } }, "sha512-kWPuISKJ13hJ+Et5FfLMjVmpjbdVF2Id1hfZAyXqTrysiAb4eChaIqYccyBJHlqe0BeLx50N1OK0NugZ1mP0QQ=="],
 
     "lefthook": ["lefthook@2.3.3", "", { "optionalDependencies": { "lefthook-android-arm64": "2.3.3", "lefthook-darwin-arm64": "2.3.3", "lefthook-darwin-x64": "2.3.3", "lefthook-freebsd-arm64": "2.3.3", "lefthook-freebsd-x64": "2.3.3", "lefthook-linux-arm64": "2.3.3", "lefthook-linux-x64": "2.3.3", "lefthook-openbsd-arm64": "2.3.3", "lefthook-openbsd-x64": "2.3.3", "lefthook-windows-arm64": "2.3.3", "lefthook-windows-x64": "2.3.3" }, "hasInstallScript": true, "bin": { "lefthook": "bin/index.js" } }, "sha512-nUhgDucuyHyaPsDyVDnRsb5RUBIkP1MobSYUU1dDxwyPFj9vEMXOfX7tgja/1Tf7fk+S19HGQP7G8Qt/aQ0+IQ=="],
 
