@@ -1,4 +1,4 @@
 # 開発と CI で使うツールと版。`mise install` で入れる。
 [tools]
-bun = "1.4.5"
+bun = "1.5.0"
 "github:russellbanks/Komac" = { version = "2.17.2", rename_exe = "komac" }
