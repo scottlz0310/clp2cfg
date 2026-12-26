@@ -14,7 +14,7 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@scottlz0310/winget-verify-gate": "^0.16.0",
     "lefthook": "^2.3.3"
   },
